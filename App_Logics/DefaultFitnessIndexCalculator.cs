@@ -1,5 +1,5 @@
 using Essence;
-
+using Shared;
 namespace App_Model
 {
     /// <summary>Исходная формула индекса для выбора программы.</summary>

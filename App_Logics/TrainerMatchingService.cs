@@ -18,7 +18,11 @@ namespace App_Model
             _trainingPlans = trainingPlans ?? throw new ArgumentNullException(nameof(trainingPlans));
             _calculator = calculator ?? throw new ArgumentNullException(nameof(calculator));
         }
-
+        /// <summary>
+        /// Фильтрует список тренеров для заданного спортсмена на основе его типа тренировки и других критериев.
+        /// </summary>
+        /// <param name="athlete"></param>
+        /// <returns></returns>
         public List<Trainer> PersonalFilterTrainers(
             Athlete athlete)
         {
@@ -36,7 +40,12 @@ namespace App_Model
                     t => CalculateMatchPercentage(t, athlete))
                 .ToList();
         }
-
+        /// <summary>
+        /// Вычисляет процент соответствия тренера спортсмену на основе различных критериев.
+        /// </summary>
+        /// <param name="trainer"></param>
+        /// <param name="athlete"></param>
+        /// <returns></returns>
         public int CalculateMatchPercentage(
             Trainer trainer,
             Athlete athlete)

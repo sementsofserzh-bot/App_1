@@ -42,7 +42,7 @@ namespace App_Model
                 .OrderByDescending(t => t.Rating)
                 .ToList();
         }
-
+        
         public double CalculateRating(Trainer trainer)
         {
             return _calculator.Calculate(trainer);

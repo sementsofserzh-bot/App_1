@@ -1,13 +1,11 @@
-﻿
-using Essence;
-using Shared;
+﻿using Shared;
 
 namespace App_Console
 {
     /// <summary>
-/// Реализует консольное представление сотрудника,
-/// обеспечивая взаимодействие с пользователем и отображение данных.
-/// </summary>
+    /// Реализует консольное представление сотрудника,
+    /// обеспечивая взаимодействие с пользователем и отображение данных.
+    /// </summary>
     public class ConsoleEmployeeView : IEmployeeView
     {
         public event EventHandler? AddTrainerRequested;
@@ -111,6 +109,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Принимает данные нового тренера, формирует DTO
+        /// и инициирует событие добавления тренера.
+        /// </summary>
         private void AddTrainer()
         {
             Console.WriteLine("=== ДОБАВЛЕНИЕ ТРЕНЕРА ===");
@@ -136,6 +138,10 @@ namespace App_Console
                 AddTrainerRequested?.Invoke(this, EventArgs.Empty));
         }
 
+        /// <summary>
+        /// Принимает данные нового спортсмена, формирует DTO
+        /// и инициирует событие добавления спортсмена.
+        /// </summary>
         private void AddAthlete()
         {
             Console.WriteLine("=== ДОБАВЛЕНИЕ АТЛЕТА ===");
@@ -160,6 +166,10 @@ namespace App_Console
                 AddAthleteRequested?.Invoke(this, EventArgs.Empty));
         }
 
+        /// <summary>
+        /// Отображает список тренеров, принимает ID выбранного тренера
+        /// и инициирует событие удаления после подтверждения.
+        /// </summary>
         private void DeleteTrainer()
         {
             RefreshLists();
@@ -174,6 +184,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает список спортсменов, принимает ID выбранного спортсмена
+        /// и инициирует событие удаления после подтверждения.
+        /// </summary>
         private void DeleteAthlete()
         {
             RefreshLists();
@@ -188,6 +202,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Позволяет просмотреть информацию обо всех тренерах
+        /// или о конкретном тренере по его ID.
+        /// </summary>
         private void ViewTrainers()
         {
             RefreshLists();
@@ -214,9 +232,6 @@ namespace App_Console
 
                     // Просмотр конкретного тренера
                     PrintTrainers(new List<TrainerDto> { trainer });
-
-                    // Просмотр всех тренеров
-                    PrintTrainers(_trainers);
                     break;
 
                 case 2:
@@ -228,6 +243,11 @@ namespace App_Console
                     break;
             }
         }
+
+        /// <summary>
+        /// Выводит информацию о тренерах и закреплённых
+        /// за ними спортсменах в консоль.
+        /// </summary>
         private void PrintTrainers(IReadOnlyList<TrainerDto> trainers)
         {
             Console.WriteLine("\n=== ТРЕНЕРЫ ===");
@@ -261,6 +281,11 @@ namespace App_Console
             if (trainers.Count == 0)
                 Console.WriteLine("Список пуст.");
         }
+
+        /// <summary>
+        /// Выводит информацию о спортсменах, их характеристиках
+        /// и закреплённых за ними тренерах в консоль.
+        /// </summary>
         private void PrintAthletes(IReadOnlyList<AthleteDto> athletes)
         {
             Console.WriteLine("\n=== АТЛЕТЫ ===");
@@ -279,6 +304,11 @@ namespace App_Console
             if (athletes.Count == 0)
                 Console.WriteLine("Список пуст.");
         }
+
+        /// <summary>
+        /// Позволяет просмотреть информацию обо всех спортсменах
+        /// или о конкретном спортсмене по его ID.
+        /// </summary>
         private void ViewAthletes()
         {
             RefreshLists();
@@ -304,7 +334,7 @@ namespace App_Console
                     }
 
                     PrintAthletes(new List<AthleteDto> { athlete });
-                    PrintAthletes(_athletes);
+
                     break;
 
                 case 2:
@@ -317,6 +347,11 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает меню редактирования тренера, принимает новые данные
+        /// и инициирует соответствующее событие.
+        /// Позволяет прикреплять и откреплять спортсменов.
+        /// </summary>
         private void EditTrainer()
         {
             RefreshLists();
@@ -385,7 +420,10 @@ namespace App_Console
                 UpdateTrainerRequested?.Invoke(this, EventArgs.Empty));
         }
 
-
+        /// <summary>
+        /// Отображает меню редактирования спортсмена, принимает новые данные,
+        /// формирует DTO и инициирует событие обновления спортсмена.
+        /// </summary>
         private void EditAthlete()
         {
             RefreshLists();
@@ -455,15 +493,32 @@ namespace App_Console
                 UpdateAthleteRequested?.Invoke(this, EventArgs.Empty));
         }
 
-
+        /// <summary>
+        /// Отображает списки тренеров и спортсменов,
+        /// принимает выбранные ID и инициирует запрос
+        /// на прикрепление спортсмена к тренеру.
+        /// </summary>
         private void AttachAthlete(int? trainerId = null)
         {
             Console.WriteLine("=== ПРИКРЕПЛЕНИЕ АТЛЕТА ===");
 
-            int selectedTrainerId = trainerId ??
-                ReadInt("ID тренера: ");
+            RefreshLists();
 
-            int athleteId = ReadInt("ID атлета: ");
+            if (_trainers.Count == 0 || _athletes.Count == 0)
+            {
+                ShowError("Нет доступных тренеров или спортсменов.");
+                return;
+            }
+
+            if (!trainerId.HasValue)
+                PrintTrainers(_trainers);
+
+            int selectedTrainerId = trainerId ??
+                ReadInt("\nID тренера: ");
+
+            PrintAthletes(_athletes);
+
+            int athleteId = ReadInt("\nID атлета: ");
 
             SelectedTrainerAthlete = new TrainerAthleteDto
             {
@@ -475,6 +530,11 @@ namespace App_Console
                 AttachAthleteRequested?.Invoke(this, EventArgs.Empty));
         }
 
+        /// <summary>
+        /// Принимает ID спортсмена, формирует DTO
+        /// и инициирует событие открепления спортсмена
+        /// от тренера после подтверждения.
+        /// </summary>
         private void DetachAthlete(int trainerId)
         {
             Console.WriteLine("=== ОТКРЕПЛЕНИЕ АТЛЕТА ===");
@@ -494,16 +554,26 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Выводит информационное сообщение в консоль.
+        /// </summary>
         public void ShowMessage(string message)
         {
             Console.WriteLine(message);
         }
 
+        /// <summary>
+        /// Выводит сообщение об ошибке в консоль.
+        /// </summary>
         public void ShowError(string message)
         {
             Console.WriteLine($"Ошибка: {message}");
         }
 
+        /// <summary>
+        /// Сохраняет полученный список тренеров
+        /// и отображает его при разрешённом выводе.
+        /// </summary>
         public void ShowTrainers(IReadOnlyList<TrainerDto> trainers)
         {
             _trainers = trainers;
@@ -512,6 +582,10 @@ namespace App_Console
                 PrintTrainers(trainers);
         }
 
+        /// <summary>
+        /// Сохраняет полученный список спортсменов
+        /// и отображает его при разрешённом выводе.
+        /// </summary>
         public void ShowAthletes(IReadOnlyList<AthleteDto> athletes)
         {
             _athletes = athletes;
@@ -520,6 +594,11 @@ namespace App_Console
                 PrintAthletes(athletes);
         }
 
+        /// <summary>
+        /// Выполняет переданное действие с временным отключением
+        /// вывода списков тренеров и спортсменов.
+        /// Восстанавливает предыдущее состояние после выполнения.
+        /// </summary>
         private void ExecuteWithoutOutput(Action action)
         {
             bool previousValue = _suppressOutput;
@@ -535,12 +614,20 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Инициирует событие обновления списков тренеров
+        /// и спортсменов без их автоматического отображения.
+        /// </summary>
         private void RefreshLists()
         {
             ExecuteWithoutOutput(() =>
                 RefreshDataRequested?.Invoke(this, EventArgs.Empty));
         }
 
+        /// <summary>
+        /// Считывает целое число из консоли.
+        /// Повторяет запрос до получения корректного значения.
+        /// </summary>
         private static int ReadInt(string prompt)
         {
             while (true)
@@ -554,6 +641,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает доступные значения перечисления
+        /// и возвращает выбранное пользователем значение.
+        /// </summary>
         private static T ReadEnum<T>(string prompt)
             where T : struct, Enum
         {
@@ -575,6 +666,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает доступные типы тренировок с учётом пола
+        /// спортсмена и возвращает выбранный тип.
+        /// </summary>
         private static TrainingType ReadAthleteTrainingType(
             Gendre gender)
         {
@@ -599,6 +694,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Запрашивает подтверждение действия у пользователя
+        /// и возвращает результат подтверждения.
+        /// </summary>
         private static bool Confirm(string question)
         {
             Console.Write($"{question} (д/н): ");

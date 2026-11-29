@@ -21,6 +21,10 @@ namespace DataAccessLayer
             _session = session ?? throw new ArgumentNullException(nameof(session));
         }
 
+        /// <summary>
+        /// Добавляет нового спортсмена в базу данных
+        /// и присваивает ему сгенерированный идентификатор.
+        /// </summary>
         public void Add(Athlete item)
         {
             const string sql = @"
@@ -44,6 +48,10 @@ namespace DataAccessLayer
                 connection.QuerySingle<int>(sql, parameters, transaction));
         }
 
+        /// <summary>
+        /// Обновляет данные спортсмена в базе данных по его идентификатору,
+        /// включая характеристики, тип тренировки и назначенного тренера.
+        /// </summary>
         public void Update(Athlete item)
         {
             const string sql = @"
@@ -75,12 +83,19 @@ namespace DataAccessLayer
                 connection.Execute(sql, parameters, transaction));
         }
 
+        /// <summary>
+        /// Удаляет спортсмена из базы данных по его идентификатору.
+        /// </summary>
         public void Delete(int id)
         {
             _session.Write((connection, transaction) =>
                 connection.Execute("DELETE FROM Athletes WHERE Id = @Id;", new { Id = id }, transaction));
         }
 
+        /// <summary>
+        /// Получает спортсмена по его идентификатору вместе с назначенным тренером.
+        /// Возвращает null, если спортсмен не найден.
+        /// </summary>
         public Athlete? ReadById(int id)
         {
             const string sql = @"
@@ -102,6 +117,10 @@ namespace DataAccessLayer
                     splitOn: "Id").FirstOrDefault());
         }
 
+        /// <summary>
+        /// Получает список всех спортсменов из базы данных
+        /// вместе с информацией об их назначенных тренерах.
+        /// </summary>
         public IEnumerable<Athlete> List()
         {
             const string sql = @"

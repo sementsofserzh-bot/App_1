@@ -15,6 +15,7 @@ namespace App_Presenter
     {
         private readonly IEmployeeView _view;
         private readonly IEmployeeLogic _logic;
+
         /// <summary>
         /// Создаёт Presenter и подписывает его на события представления сотрудника.
         /// </summary>
@@ -35,6 +36,10 @@ namespace App_Presenter
             _view.DetachAthleteRequested += OnDetachAthlete;
         }
 
+        /// <summary>
+        /// Получает данные о тренерах и спортсменах, преобразует их в DTO
+        /// и передаёт представлению для отображения.
+        /// </summary>
         private void RefreshData()
         {
             var trainers = _logic.BD_Trainer
@@ -81,6 +86,10 @@ namespace App_Presenter
             _view.ShowAthletes(athletes);
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на обновление данных
+        /// о тренерах и спортсменах.
+        /// </summary>
         private void OnRefreshData(object? sender, EventArgs e)
         {
             try
@@ -93,6 +102,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на добавление тренера,
+        /// проверяет входные данные и обновляет представление.
+        /// </summary>
         private void OnAddTrainer(object? sender, EventArgs e)
         {
             try
@@ -125,6 +138,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на добавление спортсмена,
+        /// проверяет входные данные и обновляет представление.
+        /// </summary>
         private void OnAddAthlete(object? sender, EventArgs e)
         {
             try
@@ -158,6 +175,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на редактирование данных тренера,
+        /// проверяет переданные значения и обновляет представление.
+        /// </summary>
         private void OnUpdateTrainer(object? sender, EventArgs e)
         {
             try
@@ -203,6 +224,11 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на редактирование данных спортсмена,
+        /// проверяет переданные значения и существование выбранного тренера,
+        /// после чего обновляет представление.
+        /// </summary>
         private void OnUpdateAthlete(object? sender, EventArgs e)
         {
             try
@@ -261,6 +287,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на удаление выбранного тренера
+        /// и обновляет представление после успешного удаления.
+        /// </summary>
         private void OnDeleteTrainer(object? sender, EventArgs e)
         {
             try
@@ -288,6 +318,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на удаление выбранного спортсмена
+        /// и обновляет представление после успешного удаления.
+        /// </summary>
         private void OnDeleteAthlete(object? sender, EventArgs e)
         {
             try
@@ -315,6 +349,11 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на прикрепление спортсмена к тренеру,
+        /// проверяет существование выбранных участников
+        /// и обновляет представление.
+        /// </summary>
         private void OnAttachAthlete(object? sender, EventArgs e)
         {
             try
@@ -351,6 +390,11 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на открепление спортсмена от тренера,
+        /// проверяет наличие связи между ними
+        /// и обновляет представление после успешной операции.
+        /// </summary>
         private void OnDetachAthlete(object? sender, EventArgs e)
         {
             try
@@ -400,6 +444,7 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
         /// <summary>
         /// Инициализирует представление, загружая данные о тренерах и спортсменах.
         /// </summary>

@@ -1,6 +1,7 @@
 
 using Contracts;
 using Essence;
+using Shared;
 
 namespace App_Model
 {

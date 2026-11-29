@@ -1,75 +1,54 @@
-
-using App_Composition;
-using App_Model;
-using Ninject;
+using Shared;
 
 namespace App_WinForms
 {
     /// <summary>
-    /// Представляет главное окно приложения для выбора роли пользователя
-    /// и запуска соответствующего интерфейса.
+    /// Графическое представление меню выбора роли.
     /// </summary>
-    public partial class MainForm : Form
+    public partial class MainForm : Form, IMainView
     {
-        private readonly IKernel _kernel;
+        public event EventHandler? UserRequested;
+        public event EventHandler? EmployeeRequested;
+
         /// <summary>
-        /// Инициализирует главное окно и получает контейнер зависимостей Ninject.
+        /// Инициализирует главную форму.
         /// </summary>
-        /// <param name="kernel">Контейнер зависимостей приложения.</param>
-        public MainForm(IKernel kernel)
+        public MainForm()
         {
             InitializeComponent();
-            _kernel = kernel ?? throw new ArgumentNullException(
-                nameof(kernel));
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки сотрудника
+        /// и инициирует событие выбора роли сотрудника.
+        /// </summary>
         private void buttonEmployee_Click(object sender, EventArgs e)
         {
-            if (!CheckPassword("1234"))
-            {
-                MessageBox.Show(
-                    "Неверный пароль. Доступ запрещён.",
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-
-                return;
-            }
-
-            using EmployeeForm form = new EmployeeForm();
-
-            var presenter =
-                ApplicationServices.CreateEmployeePresenter(
-                    _kernel, form);
-
-            presenter.Initialize();
-
-            form.ShowDialog(this);
-
-            GC.KeepAlive(presenter);
+            EmployeeRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки пользователя
+        /// и инициирует событие выбора роли пользователя.
+        /// </summary>
         private void buttonUser_Click(object sender, EventArgs e)
         {
-            using UserForm form = new UserForm();
-
-            var presenter =
-                ApplicationServices.CreateUserPresenter(
-                    _kernel, form);
-
-            presenter.Initialize();
-
-            form.ShowDialog(this);
-
-            GC.KeepAlive(presenter);
+            UserRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки выхода и закрывает главную форму.
+        /// </summary>
         private void buttonExit_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        private bool CheckPassword(string correctPassword)
+        /// <summary>
+        /// Отображает диалоговое окно ввода пароля сотрудника.
+        /// Возвращает введённый пароль или null при отмене ввода.
+        /// </summary>
+        public string? RequestPassword()
         {
             using Form prompt = new Form
             {
@@ -114,7 +93,32 @@ namespace App_WinForms
             prompt.Controls.Add(confirmation);
 
             return prompt.ShowDialog(this) == DialogResult.OK
-                && textBox.Text == correctPassword;
+                ? textBox.Text
+                : null;
+        }
+
+        /// <summary>
+        /// Отображает информационное сообщение в диалоговом окне.
+        /// </summary>
+        public void ShowMessage(string message)
+        {
+            MessageBox.Show(
+                message,
+                "Информация",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        /// <summary>
+        /// Отображает сообщение об ошибке в диалоговом окне.
+        /// </summary>
+        public void ShowError(string message)
+        {
+            MessageBox.Show(
+                message,
+                "Ошибка",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
         }
     }
 }

@@ -1,12 +1,7 @@
-﻿
+﻿using Shared;
 namespace Essence
 {
-    /// <summary>Пол участника спортивного зала.</summary>
-    public enum Gendre { М, Ж }
-
-    /// <summary>Направление тренировки с учётом пола участника.</summary>
-    public enum TrainingType { Ж_Силовая, М_Силовая, Ж_Выносливость, М_Выносливость, Ж_Гибкость, М_Гибкость }
-
+   
     
 
     /// <summary>
@@ -18,7 +13,7 @@ namespace Essence
 
         public int Id { get; set; }
 
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
         
         public Gendre Gendre { get; set; }
         public int Age { get; set; }
@@ -42,7 +37,7 @@ namespace Essence
     {
         public int Id { get; set; }
 
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
         public Gendre Gendre { get; set; }
 
         public TrainingType TrainingType { get; set; }

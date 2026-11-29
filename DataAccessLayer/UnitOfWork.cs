@@ -17,9 +17,15 @@ namespace DataAccessLayer
 
         public IRepository<Trainer> Trainers => _unitOfWork.Trainers;
         public IRepository<Athlete> Athletes => _unitOfWork.Athletes;
-
+        /// <summary>
+        /// Сохраняет изменение в UOW
+        /// </summary>
         public void Save() => _unitOfWork.Save();
-
+        /// <summary>
+        /// Выполняет откат незавершённой транзакции и освобождает
+        /// ресурсы транзакции и подключения к базе данных.
+        /// Предотвращает повторное освобождение ресурсов.
+        /// </summary>
         public void Dispose() => _unitOfWork.Dispose();
     }
 }

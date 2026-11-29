@@ -1,6 +1,4 @@
-﻿
-using Essence;
-using Shared;
+﻿using Shared;
 
 namespace App_Console
 {
@@ -26,8 +24,10 @@ namespace App_Console
         public int SelectedPersonalAthleteId { get; private set; }
         public int SelectedFilterAthleteId { get; private set; }
         public int SelectedFilteredTrainerId { get; private set; }
+
         private IReadOnlyList<TrainerMatchDto> _filteredTrainers =
-    Array.Empty<TrainerMatchDto>();
+            Array.Empty<TrainerMatchDto>();
+
         /// <summary>
         /// Запускает главное меню пользователя и обрабатывает выбранные команды.
         /// </summary>
@@ -81,12 +81,15 @@ namespace App_Console
                         break;
                 }
 
-                
                 Console.WriteLine("Нажмите любую клавишу...");
                 Console.ReadKey(true);
             }
         }
 
+        /// <summary>
+        /// Принимает данные нового спортсмена, формирует DTO
+        /// и инициирует событие добавления спортсмена.
+        /// </summary>
         private void AddAthlete()
         {
             Console.WriteLine("=== ДОБАВЛЕНИЕ АТЛЕТА ===");
@@ -116,6 +119,10 @@ namespace App_Console
             AddAthleteRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Запрашивает списки спортсменов и тренеров, принимает их ID
+        /// и инициирует событие регистрации спортсмена за тренером.
+        /// </summary>
         private void RegisterAthlete()
         {
             Console.WriteLine("=== РЕГИСТРАЦИЯ ЗА ТРЕНЕРОМ ===");
@@ -133,6 +140,10 @@ namespace App_Console
                 this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Запрашивает список спортсменов, принимает ID выбранного спортсмена
+        /// и инициирует событие подбора персональной тренировки.
+        /// </summary>
         private void PersonalTraining()
         {
             Console.WriteLine("=== ПЕРСОНАЛЬНАЯ ТРЕНИРОВКА ===");
@@ -146,6 +157,10 @@ namespace App_Console
                 this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Инициирует подбор подходящих тренеров для выбранного спортсмена
+        /// и предоставляет возможность записи к тренеру из результатов подбора.
+        /// </summary>
         private void FilterTrainers()
         {
             Console.WriteLine("=== ПОДБОР ТРЕНЕРА ===");
@@ -153,8 +168,6 @@ namespace App_Console
             RefreshAthletesRequested?.Invoke(this, EventArgs.Empty);
 
             SelectedFilterAthleteId = ReadInt("ID атлета: ");
-
-            
 
             _filteredTrainers = Array.Empty<TrainerMatchDto>();
 
@@ -186,16 +199,26 @@ namespace App_Console
                 this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Выводит информационное сообщение в консоль.
+        /// </summary>
         public void ShowMessage(string message)
         {
             Console.WriteLine(message);
         }
 
+        /// <summary>
+        /// Выводит сообщение об ошибке в консоль.
+        /// </summary>
         public void ShowError(string message)
         {
             Console.WriteLine($"Ошибка: {message}");
         }
 
+        /// <summary>
+        /// Отображает полученный список спортсменов,
+        /// их основные характеристики и закреплённых за ними тренеров.
+        /// </summary>
         public void ShowAthletes(
             IReadOnlyList<AthleteDto> athletes)
         {
@@ -219,6 +242,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает полученный список тренеров,
+        /// их основные характеристики, стаж и рейтинг.
+        /// </summary>
         public void ShowTrainers(
             IReadOnlyList<TrainerDto> trainers)
         {
@@ -241,6 +268,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает рейтинг тренеров с указанием их позиции,
+        /// характеристик и количества закреплённых спортсменов.
+        /// </summary>
         public void ShowRating(
             IReadOnlyList<TrainerRatingDto> rating)
         {
@@ -265,12 +296,19 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает полученный план персональной тренировки спортсмена.
+        /// </summary>
         public void ShowPersonalTraining(string trainingPlan)
         {
             Console.WriteLine("=== ПЕРСОНАЛЬНАЯ ТРЕНИРОВКА ===");
             Console.WriteLine(trainingPlan);
         }
 
+        /// <summary>
+        /// Сохраняет и отображает результаты подбора тренеров
+        /// с указанием процента совместимости и количества спортсменов.
+        /// </summary>
         public void ShowFilteredTrainers(
             IReadOnlyList<TrainerMatchDto> trainers)
         {
@@ -293,6 +331,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Считывает целое число из консоли.
+        /// Повторяет запрос до получения корректного значения.
+        /// </summary>
         private static int ReadInt(string prompt)
         {
             while (true)
@@ -306,6 +348,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает доступные значения перечисления
+        /// и возвращает выбранное пользователем значение.
+        /// </summary>
         private static T ReadEnum<T>(string prompt)
             where T : struct, Enum
         {
@@ -327,6 +373,10 @@ namespace App_Console
             }
         }
 
+        /// <summary>
+        /// Отображает доступные типы тренировок с учётом пола
+        /// спортсмена и возвращает выбранный тип тренировки.
+        /// </summary>
         private static TrainingType ReadAthleteTrainingType(
             Gendre gender)
         {

@@ -5,6 +5,11 @@ namespace App_Model
     /// <summary>Исходная формула рейтинга тренера.</summary>
     public class DefaultTrainerRatingCalculator : ITrainerRatingCalculator
     {
+        /// <summary>
+        /// Вычисляет рейтинг тренера на основе его опыта, количества спортсменов и возраста. 
+        /// </summary>
+        /// <param name="trainer"></param>
+        /// <returns></returns>
         public double Calculate(Trainer trainer)
         {
             if (trainer == null)

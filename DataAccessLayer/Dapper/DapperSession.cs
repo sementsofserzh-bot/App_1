@@ -68,7 +68,11 @@ namespace DataAccessLayer
             _transaction.Dispose();
             _transaction = null;
         }
-
+        /// <summary>
+        /// Выполняет откат незавершённой транзакции и освобождает
+        /// ресурсы транзакции и подключения к базе данных.
+        /// Предотвращает повторное освобождение ресурсов.
+        /// </summary>
         public void Dispose()
         {
             if (_disposed)

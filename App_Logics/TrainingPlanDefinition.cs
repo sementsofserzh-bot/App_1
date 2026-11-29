@@ -1,5 +1,5 @@
 using Essence;
-
+using Shared;
 namespace App_Model
 {
     /// <summary>Содержание выбранной программы и рекомендуемый тип тренировки.</summary>

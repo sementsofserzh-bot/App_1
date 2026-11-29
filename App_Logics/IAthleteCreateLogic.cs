@@ -1,4 +1,5 @@
 using Essence;
+using Shared;
 
 namespace App_Model
 {

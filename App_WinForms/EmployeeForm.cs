@@ -1,5 +1,3 @@
-
-using Essence;
 using Shared;
 
 namespace App_WinForms
@@ -38,6 +36,7 @@ namespace App_WinForms
             Array.Empty<AthleteDto>();
 
         private bool _refreshing;
+
         /// <summary>
         /// Инициализирует форму сотрудника и настраивает элементы управления.
         /// </summary>
@@ -45,8 +44,9 @@ namespace App_WinForms
         {
             InitializeComponent();
             FillEnums();
+
             comboAthleteGender.SelectedIndexChanged +=
-    comboAthleteGender_SelectedIndexChanged;
+                comboAthleteGender_SelectedIndexChanged;
 
             dataGridTrainers.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
@@ -58,6 +58,10 @@ namespace App_WinForms
             dataGridAthletes.MultiSelect = false;
         }
 
+        /// <summary>
+        /// Заполняет выпадающие списки значениями перечислений
+        /// пола и типов тренировок, устанавливая начальные значения.
+        /// </summary>
         private void FillEnums()
         {
             comboTrainerGender.Items.Clear();
@@ -74,8 +78,6 @@ namespace App_WinForms
             comboAthleteGender.Items.AddRange(
                 Enum.GetValues<Gendre>().Cast<object>().ToArray());
 
-            
-
             if (comboTrainerGender.Items.Count > 0)
                 comboTrainerGender.SelectedIndex = 0;
 
@@ -84,13 +86,19 @@ namespace App_WinForms
 
             if (comboAthleteGender.Items.Count > 0)
                 comboAthleteGender.SelectedIndex = 0;
+
             UpdateAthleteTrainingTypes();
 
             if (comboAthleteType.Items.Count > 0)
                 comboAthleteType.SelectedIndex = 0;
         }
+
+        /// <summary>
+        /// Возвращает доступные типы тренировок
+        /// для указанного пола спортсмена.
+        /// </summary>
         private static TrainingType[] GetTrainingTypes(
-    Gendre gender)
+            Gendre gender)
         {
             return Enum.GetValues<TrainingType>()
                 .Where(t => t.ToString().StartsWith(
@@ -99,6 +107,10 @@ namespace App_WinForms
                 .ToArray();
         }
 
+        /// <summary>
+        /// Обновляет список типов тренировок спортсмена с учётом пола
+        /// и сохраняет предпочтительный тип, если он доступен.
+        /// </summary>
         private void UpdateAthleteTrainingTypes(
             TrainingType? preferredType = null)
         {
@@ -123,6 +135,10 @@ namespace App_WinForms
             }
         }
 
+        /// <summary>
+        /// Обрабатывает изменение выбранного пола спортсмена
+        /// и обновляет список доступных типов тренировок.
+        /// </summary>
         private void comboAthleteGender_SelectedIndexChanged(
             object? sender, EventArgs e)
         {
@@ -131,6 +147,11 @@ namespace App_WinForms
 
             UpdateAthleteTrainingTypes();
         }
+
+        /// <summary>
+        /// Привязывает коллекцию объектов к выпадающему списку
+        /// и восстанавливает предыдущий выбор по идентификатору.
+        /// </summary>
         private static void BindCombo<T>(
             ComboBox combo,
             IReadOnlyList<T> items,
@@ -155,6 +176,10 @@ namespace App_WinForms
             }
         }
 
+        /// <summary>
+        /// Отображает полученный список тренеров и закреплённых спортсменов,
+        /// обновляет выпадающие списки и восстанавливает предыдущий выбор.
+        /// </summary>
         public void ShowTrainers(
             IReadOnlyList<TrainerDto> trainers)
         {
@@ -240,6 +265,10 @@ namespace App_WinForms
             dataGridTrainers_SelectionChanged(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Отображает полученный список спортсменов и назначенных тренеров,
+        /// обновляет выпадающий список и восстанавливает предыдущий выбор.
+        /// </summary>
         public void ShowAthletes(
             IReadOnlyList<AthleteDto> athletes)
         {
@@ -297,6 +326,10 @@ namespace App_WinForms
             dataGridAthletes_SelectionChanged(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Возвращает DTO тренера, выбранного в таблице,
+        /// или null при отсутствии выбранного тренера.
+        /// </summary>
         private TrainerDto? GetSelectedTrainer()
         {
             if (dataGridTrainers.SelectedRows.Count == 0)
@@ -313,6 +346,10 @@ namespace App_WinForms
             return _trainers.FirstOrDefault(t => t.Id == id);
         }
 
+        /// <summary>
+        /// Возвращает DTO спортсмена, выбранного в таблице,
+        /// или null при отсутствии выбранного спортсмена.
+        /// </summary>
         private AthleteDto? GetSelectedAthlete()
         {
             if (dataGridAthletes.SelectedRows.Count == 0)
@@ -329,6 +366,10 @@ namespace App_WinForms
             return _athletes.FirstOrDefault(a => a.Id == id);
         }
 
+        /// <summary>
+        /// Обрабатывает выбор тренера в таблице
+        /// и заполняет поля редактирования его данными.
+        /// </summary>
         private void dataGridTrainers_SelectionChanged(
             object sender, EventArgs e)
         {
@@ -352,8 +393,12 @@ namespace App_WinForms
                 trainer.WorkExperience.ToString();
         }
 
+        /// <summary>
+        /// Обрабатывает выбор спортсмена в таблице,
+        /// заполняет поля редактирования и обновляет типы тренировок.
+        /// </summary>
         private void dataGridAthletes_SelectionChanged(
-    object sender, EventArgs e)
+            object sender, EventArgs e)
         {
             if (_refreshing)
                 return;
@@ -387,6 +432,10 @@ namespace App_WinForms
             }
         }
 
+        /// <summary>
+        /// Очищает поля ввода данных тренера
+        /// и устанавливает начальные значения выпадающих списков.
+        /// </summary>
         private void ClearTrainerFields()
         {
             textTrainerName.Clear();
@@ -400,6 +449,10 @@ namespace App_WinForms
                 comboTrainerType.SelectedIndex = 0;
         }
 
+        /// <summary>
+        /// Очищает поля ввода данных спортсмена
+        /// и устанавливает начальные значения выпадающих списков.
+        /// </summary>
         private void ClearAthleteFields()
         {
             textAthleteName.Clear();
@@ -414,6 +467,9 @@ namespace App_WinForms
                 comboAthleteType.SelectedIndex = 0;
         }
 
+        /// <summary>
+        /// Отображает информационное сообщение в диалоговом окне.
+        /// </summary>
         public void ShowMessage(string message)
         {
             MessageBox.Show(
@@ -424,6 +480,9 @@ namespace App_WinForms
                 MessageBoxIcon.Information);
         }
 
+        /// <summary>
+        /// Отображает сообщение об ошибке в диалоговом окне.
+        /// </summary>
         public void ShowError(string message)
         {
             MessageBox.Show(
@@ -434,6 +493,10 @@ namespace App_WinForms
                 MessageBoxIcon.Error);
         }
 
+        /// <summary>
+        /// Проверяет возможность преобразования содержимого текстового поля
+        /// в целое число и сообщает об ошибке при некорректном вводе.
+        /// </summary>
         private static bool ReadNumber(
             TextBox textBox,
             string fieldName,
@@ -448,6 +511,11 @@ namespace App_WinForms
             return false;
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки добавления тренера,
+        /// проверяет входные данные, формирует DTO
+        /// и инициирует соответствующее событие.
+        /// </summary>
         private void buttonAddTrainer_Click(
             object sender, EventArgs e)
         {
@@ -485,6 +553,11 @@ namespace App_WinForms
             AddTrainerRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки изменения тренера,
+        /// проверяет введённые данные, формирует DTO
+        /// и инициирует событие обновления тренера.
+        /// </summary>
         private void buttonUpdateTrainer_Click(
             object sender, EventArgs e)
         {
@@ -525,6 +598,11 @@ namespace App_WinForms
             UpdateTrainerRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки удаления тренера,
+        /// проверяет наличие выбранного тренера
+        /// и инициирует событие удаления после подтверждения.
+        /// </summary>
         private void buttonDeleteTrainer_Click(
             object sender, EventArgs e)
         {
@@ -548,6 +626,11 @@ namespace App_WinForms
             DeleteTrainerRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки добавления спортсмена,
+        /// проверяет входные данные, формирует DTO
+        /// и инициирует соответствующее событие.
+        /// </summary>
         private void buttonAddAthlete_Click(
             object sender, EventArgs e)
         {
@@ -587,6 +670,11 @@ namespace App_WinForms
             AddAthleteRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки изменения спортсмена,
+        /// проверяет введённые данные, формирует DTO с учётом выбранного тренера
+        /// и инициирует событие обновления спортсмена.
+        /// </summary>
         private void buttonUpdateAthlete_Click(
             object sender, EventArgs e)
         {
@@ -638,6 +726,11 @@ namespace App_WinForms
             UpdateAthleteRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки удаления спортсмена,
+        /// проверяет наличие выбранного спортсмена
+        /// и инициирует событие удаления после подтверждения.
+        /// </summary>
         private void buttonDeleteAthlete_Click(
             object sender, EventArgs e)
         {
@@ -661,6 +754,10 @@ namespace App_WinForms
             DeleteAthleteRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Проверяет выбор тренера и спортсмена в выпадающих списках
+        /// и формирует DTO для операций прикрепления и открепления.
+        /// </summary>
         private bool PrepareTrainerAthleteSelection()
         {
             if (comboAttachTrainer.SelectedItem is not TrainerDto trainer ||
@@ -679,6 +776,10 @@ namespace App_WinForms
             return true;
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки прикрепления спортсмена
+        /// и инициирует соответствующее событие после проверки выбора.
+        /// </summary>
         private void buttonAttach_Click(
             object sender, EventArgs e)
         {
@@ -688,6 +789,10 @@ namespace App_WinForms
             AttachAthleteRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки открепления спортсмена от тренера,
+        /// проверяет выбранные данные и инициирует событие после подтверждения.
+        /// </summary>
         private void buttonDetach_Click(
             object sender, EventArgs e)
         {

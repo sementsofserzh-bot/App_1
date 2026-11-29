@@ -56,18 +56,13 @@ namespace App_Composition
 
             Bind<InitialDataSeeder>().ToSelf().InSingletonScope();
             Bind<Logics>().ToSelf().InSingletonScope();
-            Bind<ILogics>()
-                .ToMethod(context => context.Kernel.Get<Logics>())
-                .InSingletonScope();
             Bind<IEmployeeLogic>()
                 .ToMethod(context => context.Kernel.Get<Logics>())
                 .InSingletonScope();
             Bind<IUserLogic>()
                 .ToMethod(context => context.Kernel.Get<Logics>())
                 .InSingletonScope();
-            Bind<IConsoleUserLogic>()
-                .ToMethod(context => context.Kernel.Get<Logics>())
-                .InSingletonScope();
+            
         }
     }
 }

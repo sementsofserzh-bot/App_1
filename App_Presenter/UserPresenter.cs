@@ -12,6 +12,7 @@ namespace App_Presenter
     {
         private readonly IUserView _view;
         private readonly IUserLogic _logic;
+
         /// <summary>
         /// Создаёт Presenter и подписывает его на события пользовательского представления.
         /// </summary>
@@ -32,6 +33,10 @@ namespace App_Presenter
             _view.RefreshTrainersRequested += OnRefreshTrainers;
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на добавление спортсмена,
+        /// проверяет входные данные и обновляет список спортсменов.
+        /// </summary>
         private void OnAddAthlete(object? sender, EventArgs e)
         {
             try
@@ -62,6 +67,11 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Обрабатывает запрос на регистрацию спортсмена у тренера
+        /// и обновляет данные представления.
+        /// </summary>
         private void OnRegisterAthlete(object? sender, EventArgs e)
         {
             try
@@ -104,6 +114,11 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Получает список спортсменов, преобразует его в DTO
+        /// и передаёт представлению.
+        /// </summary>
         private void RefreshAthletes()
         {
             var athletes = _logic.BD_Athlete
@@ -130,6 +145,9 @@ namespace App_Presenter
             _view.ShowAthletes(athletes);
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на обновление рейтинга тренеров.
+        /// </summary>
         private void OnRefreshRating(object? sender, EventArgs e)
         {
             try
@@ -142,6 +160,10 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Получает рейтинг тренеров из бизнес-логики,
+        /// преобразует его в DTO и передаёт представлению.
+        /// </summary>
         private void RefreshRating()
         {
             List<Trainer> trainers = _logic.RateTrainers();
@@ -168,6 +190,11 @@ namespace App_Presenter
 
             _view.ShowRating(rating);
         }
+
+        /// <summary>
+        /// Обрабатывает запрос на подбор персональной тренировки
+        /// для выбранного спортсмена и отображает результат.
+        /// </summary>
         private void OnPersonalTraining(object? sender, EventArgs e)
         {
             try
@@ -194,6 +221,11 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Обрабатывает запрос на подбор подходящих тренеров
+        /// для выбранного спортсмена.
+        /// </summary>
         private void OnFilterTrainers(object? sender, EventArgs e)
         {
             try
@@ -205,6 +237,11 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Получает список подходящих тренеров, запрашивает процент
+        /// совместимости, формирует DTO и обновляет представление.
+        /// </summary>
         private void RefreshFilteredTrainers()
         {
             int athleteId = _view.SelectedFilterAthleteId;
@@ -246,6 +283,11 @@ namespace App_Presenter
 
             RefreshAthletes();
         }
+
+        /// <summary>
+        /// Получает список тренеров, преобразует его в DTO
+        /// и передаёт представлению.
+        /// </summary>
         private void RefreshTrainers()
         {
             var trainers = _logic.BD_Trainer
@@ -263,6 +305,11 @@ namespace App_Presenter
 
             _view.ShowTrainers(trainers);
         }
+
+        /// <summary>
+        /// Обрабатывает запись спортсмена к выбранному тренеру
+        /// из результатов подбора и обновляет данные представления.
+        /// </summary>
         private void OnSignUpFromFilter(object? sender, EventArgs e)
         {
             try
@@ -311,6 +358,7 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
         /// <summary>
         /// Инициализирует представление, загружая данные о спортсменах,
         /// тренерах и рейтинге тренеров.
@@ -328,6 +376,10 @@ namespace App_Presenter
                 _view.ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Обрабатывает запрос на обновление списка спортсменов.
+        /// </summary>
         private void OnRefreshAthletes(object? sender, EventArgs e)
         {
             try
@@ -340,6 +392,9 @@ namespace App_Presenter
             }
         }
 
+        /// <summary>
+        /// Обрабатывает запрос на обновление списка тренеров.
+        /// </summary>
         private void OnRefreshTrainers(object? sender, EventArgs e)
         {
             try

@@ -1,4 +1,5 @@
 using Essence;
+using Shared;
 
 namespace App_Model
 {
@@ -31,12 +32,21 @@ namespace App_Model
             _maleType = maleType;
             _femaleType = femaleType;
         }
-
+        /// <summary>
+        /// Проверяет, соответствует ли спортсмен заданному диапазону индекса.
+        /// </summary>
+        /// <param name="athlete"></param>
+        /// <param name="fitnessIndex"></param>
+        /// <returns></returns>
         public bool Matches(Athlete athlete, double fitnessIndex) =>
             (double.IsNaN(fitnessIndex) && !_toExclusive.HasValue) ||
             ((!_fromInclusive.HasValue || fitnessIndex >= _fromInclusive.Value) &&
              (!_toExclusive.HasValue || fitnessIndex < _toExclusive.Value));
-
+        /// <summary>
+        /// Создаёт определение программы тренировки для заданного спортсмена.
+        /// </summary>
+        /// <param name="athlete"></param>
+        /// <returns></returns>
         public TrainingPlanDefinition Create(Athlete athlete) =>
             new(_title, _goal, _schedule, _details,
                 athlete.Gendre == Gendre.М ? _maleType : _femaleType);

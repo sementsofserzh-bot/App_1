@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System.ComponentModel;
 
 namespace Shared
 {
@@ -9,18 +8,89 @@ namespace Shared
     /// передаваемые между представлением и Presenter
     /// при создании нового спортсмена.
     /// </summary>
-    public class AthleteInputDto
+    public class AthleteInputDto : INotifyPropertyChanged
     {
-        public string FullName { get; set; } = string.Empty;
+        private string _fullName = string.Empty;
+        private int _gender;
+        private int _trainingType;
+        private int _age;
+        private int _height;
+        private int _weight;
 
-        public int Gender { get; set; }
+        public event PropertyChangedEventHandler PropertyChanged = delegate { };
 
-        public int TrainingType { get; set; }
+        public string FullName
+        {
+            get => _fullName;
+            set
+            {
+                if (_fullName == value) return;
+                _fullName = value;
+                OnPropertyChanged(nameof(FullName));
+            }
+        }
 
-        public int Age { get; set; }
+        public int Gender
+        {
+            get => _gender;
+            set
+            {
+                if (_gender == value) return;
+                _gender = value;
+                OnPropertyChanged(nameof(Gender));
+            }
+        }
 
-        public int Height { get; set; }
+        public int TrainingType
+        {
+            get => _trainingType;
+            set
+            {
+                if (_trainingType == value) return;
+                _trainingType = value;
+                OnPropertyChanged(nameof(TrainingType));
+            }
+        }
 
-        public int Weight { get; set; }
+        public int Age
+        {
+            get => _age;
+            set
+            {
+                if (_age == value) return;
+                _age = value;
+                OnPropertyChanged(nameof(Age));
+            }
+        }
+
+        public int Height
+        {
+            get => _height;
+            set
+            {
+                if (_height == value) return;
+                _height = value;
+                OnPropertyChanged(nameof(Height));
+            }
+        }
+
+        public int Weight
+        {
+            get => _weight;
+            set
+            {
+                if (_weight == value) return;
+                _weight = value;
+                OnPropertyChanged(nameof(Weight));
+            }
+        }
+
+        /// <summary>
+        /// Уведомляет подписчиков об изменении указанного свойства.
+        /// </summary>
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 }

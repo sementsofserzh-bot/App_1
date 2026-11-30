@@ -1,18 +1,58 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System.ComponentModel;
 
 namespace Shared
 {
     /// <summary>
-    /// Содержит информацию о результатах подбора тренера для спортсмена.
+    /// Содержит информацию о соответствии тренера критериям подбора.
     /// </summary>
-    public class TrainerMatchDto
+    public class TrainerMatchDto : INotifyPropertyChanged
     {
-        public TrainerDto Trainer { get; set; } = new();
+        private TrainerDto _trainer = new();
+        private int _matchPercentage;
+        private int _athleteCount;
 
-        public int MatchPercentage { get; set; }
+        public event PropertyChangedEventHandler PropertyChanged = delegate { };
 
-        public int AthleteCount { get; set; }
+        public TrainerDto Trainer
+        {
+            get => _trainer;
+            set
+            {
+                if (_trainer == value) return;
+                _trainer = value;
+                OnPropertyChanged(nameof(Trainer));
+            }
+        }
+
+        public int MatchPercentage
+        {
+            get => _matchPercentage;
+            set
+            {
+                if (_matchPercentage == value) return;
+                _matchPercentage = value;
+                OnPropertyChanged(nameof(MatchPercentage));
+            }
+        }
+
+        public int AthleteCount
+        {
+            get => _athleteCount;
+            set
+            {
+                if (_athleteCount == value) return;
+                _athleteCount = value;
+                OnPropertyChanged(nameof(AthleteCount));
+            }
+        }
+
+        /// <summary>
+        /// Уведомляет подписчиков об изменении указанного свойства.
+        /// </summary>
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 }

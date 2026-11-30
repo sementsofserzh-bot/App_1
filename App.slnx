@@ -6,7 +6,9 @@
   <Project Path="App_Console/App_Console.csproj" />
   <Project Path="App_Logics/App_Model.csproj" />
   <Project Path="App_Presenter/App_Presenter.csproj" Id="6cd27765-2d21-4210-b75a-39054e09c8ca" />
+  <Project Path="App_ViewModel/App_ViewModel.csproj" Id="ad630547-0de2-4625-9dcd-48801866a843" />
   <Project Path="App_WinForms/App_WinForms.csproj" />
+  <Project Path="App_WPF/App_WPF.csproj" Id="083479f1-2dea-4d21-ab68-356beb84c2cd" />
   <Project Path="Contracts/Contracts.csproj" Id="99ec8f91-9068-45d3-b388-697236ca9422" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="ae336bd8-cc15-4577-b0bc-388854b86529" />
   <Project Path="Essence/Essence.csproj" Id="5dee168c-4ff7-42cc-a48e-e293a88dfd57" />

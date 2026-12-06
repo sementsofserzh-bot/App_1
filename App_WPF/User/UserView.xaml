@@ -1,12 +1,494 @@
-﻿<Window x:Class="App_WPF.User.UserView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:App_WPF.User"
-        mc:Ignorable="d"
-        Title="UserView" Height="450" Width="800">
-    <Grid>
-        
+﻿<infra:View x:Class="App_WPF.User.UserView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:infra="clr-namespace:App_WPF.Infrastructure"
+            Title="PRIME TIME — Пользователь"
+            Height="800"
+            Width="1200"
+            MinHeight="650"
+            MinWidth="950"
+            WindowStartupLocation="CenterOwner"
+            Background="#F4F6F9">
+
+    <infra:View.Resources>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserSortColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="AlternatingRowBackground"
+                    Value="#F1F5F9"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,4,0,10"/>
+        </Style>
+
+    </infra:View.Resources>
+
+    <Grid Margin="18">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+
+        <DockPanel Grid.Row="0"
+                   Margin="0,0,0,14">
+
+            <StackPanel DockPanel.Dock="Left">
+
+                <TextBlock Text="PRIME TIME"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#172B4D"/>
+
+                <TextBlock Text="Личный кабинет пользователя"
+                           Foreground="#64748B"
+                           FontSize="14"/>
+
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Обновить данные"
+                        Command="{Binding RefreshCommand}"/>
+
+                <Button Content="Главное меню"
+                        Command="{Binding CloseCommand}"
+                        Background="#475569"/>
+
+            </StackPanel>
+
+        </DockPanel>
+
+        <!-- Основные таблицы -->
+
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Спортсмены -->
+
+            <GroupBox Grid.Column="0"
+                      Header="Спортсмены"
+                      Margin="0,0,6,0"
+                      Padding="6">
+
+                <DataGrid ItemsSource="{Binding Athletes}"
+                          SelectedItem="{Binding SelectedAthlete,
+                                                 Mode=TwoWay}">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding Id}"
+                                            Width="40"/>
+
+                        <DataGridTextColumn Header="ФИО"
+                                            Binding="{Binding FullName}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Пол"
+                                            Binding="{Binding Gender}"
+                                            Width="40"/>
+
+                        <DataGridTextColumn Header="Возраст"
+                                            Binding="{Binding Age}"
+                                            Width="65"/>
+
+                        <DataGridTextColumn Header="Рост"
+                                            Binding="{Binding Height}"
+                                            Width="50"/>
+
+                        <DataGridTextColumn Header="Вес"
+                                            Binding="{Binding Weight}"
+                                            Width="50"/>
+
+                        <DataGridTextColumn Header="Тренер"
+                                            Binding="{Binding TrainerName}"
+                                            Width="*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </GroupBox>
+
+            <!-- Тренеры -->
+
+            <GroupBox Grid.Column="1"
+                      Header="Тренеры"
+                      Margin="6,0,0,0"
+                      Padding="6">
+
+                <DataGrid ItemsSource="{Binding Trainers}"
+                          SelectedItem="{Binding SelectedTrainer,
+                                                 Mode=TwoWay}">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding Id}"
+                                            Width="40"/>
+
+                        <DataGridTextColumn Header="ФИО"
+                                            Binding="{Binding FullName}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Пол"
+                                            Binding="{Binding Gender}"
+                                            Width="40"/>
+
+                        <DataGridTextColumn Header="Тип"
+                                            Binding="{Binding TrainingType}"
+                                            Width="50"/>
+
+                        <DataGridTextColumn Header="Возраст"
+                                            Binding="{Binding Age}"
+                                            Width="65"/>
+
+                        <DataGridTextColumn Header="Стаж"
+                                            Binding="{Binding WorkExperience}"
+                                            Width="50"/>
+
+                        <DataGridTextColumn Header="Рейтинг"
+                                            Binding="{Binding Rating,
+                                                              StringFormat=F2}"
+                                            Width="75"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </GroupBox>
+
+        </Grid>
+
+        <!-- Регистрация и подсказка -->
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,8">
+
+            <Button Content="Записать выбранного спортсмена к выбранному тренеру"
+                    Command="{Binding RegisterAthleteCommand}"
+                    HorizontalAlignment="Center"/>
+
+            <TextBlock TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Foreground="#64748B"
+                       FontSize="11"
+                       Text="Пол: 0 — М, 1 — Ж. Типы тренировок: 0 — Ж силовая; 1 — М силовая; 2 — Ж выносливость; 3 — М выносливость; 4 — Ж гибкость; 5 — М гибкость."/>
+
+        </StackPanel>
+
+        <!-- Дополнительные операции -->
+
+        <TabControl Grid.Row="3">
+
+            <!-- Добавление спортсмена -->
+
+            <TabItem Header="Добавление спортсмена">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <Grid Margin="20">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0"
+                                    Margin="0,0,15,0">
+
+                            <TextBlock Text="ФИО спортсмена"/>
+
+                            <TextBox Text="{Binding NewAthlete.FullName,
+                                                   UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBlock Text="Пол"/>
+
+                            <ComboBox SelectedIndex="{Binding NewAthlete.Gender,
+                                                              Mode=TwoWay}">
+
+                                <ComboBoxItem Content="Мужской"/>
+                                <ComboBoxItem Content="Женский"/>
+
+                            </ComboBox>
+
+                            <TextBlock Text="Тип тренировки"/>
+
+                            <ComboBox SelectedIndex="{Binding NewAthlete.TrainingType,
+                                                              Mode=TwoWay}">
+
+                                <ComboBoxItem Content="Женская силовая"/>
+                                <ComboBoxItem Content="Мужская силовая"/>
+                                <ComboBoxItem Content="Женская выносливость"/>
+                                <ComboBoxItem Content="Мужская выносливость"/>
+                                <ComboBoxItem Content="Женская гибкость"/>
+                                <ComboBoxItem Content="Мужская гибкость"/>
+
+                            </ComboBox>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Margin="15,0,0,0">
+
+                            <TextBlock Text="Возраст"/>
+
+                            <TextBox x:Name="AgeBox"
+                                     Text="{Binding NewAthlete.Age,
+                                                    UpdateSourceTrigger=PropertyChanged,
+                                                    ValidatesOnExceptions=True}"/>
+
+                            <TextBlock Text="Рост (см)"/>
+
+                            <TextBox x:Name="HeightBox"
+                                     Text="{Binding NewAthlete.Height,
+                                                    UpdateSourceTrigger=PropertyChanged,
+                                                    ValidatesOnExceptions=True}"/>
+
+                            <TextBlock Text="Вес (кг)"/>
+
+                            <TextBox x:Name="WeightBox"
+                                     Text="{Binding NewAthlete.Weight,
+                                                    UpdateSourceTrigger=PropertyChanged,
+                                                    ValidatesOnExceptions=True}"/>
+
+                            <Button Content="Добавить спортсмена"
+                                    Command="{Binding AddAthleteCommand}">
+
+                                <Button.Style>
+
+                                    <Style TargetType="Button"
+                                           BasedOn="{StaticResource {x:Type Button}}">
+
+                                        <Style.Triggers>
+
+                                            <DataTrigger Binding="{Binding ElementName=AgeBox,
+                                                                           Path=(Validation.HasError)}"
+                                                         Value="True">
+
+                                                <Setter Property="IsEnabled"
+                                                        Value="False"/>
+
+                                            </DataTrigger>
+
+                                            <DataTrigger Binding="{Binding ElementName=HeightBox,
+                                                                           Path=(Validation.HasError)}"
+                                                         Value="True">
+
+                                                <Setter Property="IsEnabled"
+                                                        Value="False"/>
+
+                                            </DataTrigger>
+
+                                            <DataTrigger Binding="{Binding ElementName=WeightBox,
+                                                                           Path=(Validation.HasError)}"
+                                                         Value="True">
+
+                                                <Setter Property="IsEnabled"
+                                                        Value="False"/>
+
+                                            </DataTrigger>
+
+                                        </Style.Triggers>
+
+                                    </Style>
+
+                                </Button.Style>
+
+                            </Button>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </ScrollViewer>
+
+            </TabItem>
+
+            <!-- Рейтинг -->
+
+            <TabItem Header="Рейтинг тренеров">
+
+                <DockPanel Margin="10">
+
+                    <Button DockPanel.Dock="Top"
+                            Content="Обновить рейтинг"
+                            Command="{Binding RefreshRatingCommand}"
+                            HorizontalAlignment="Left"/>
+
+                    <DataGrid ItemsSource="{Binding Rating}">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="Место"
+                                                Binding="{Binding Position}"
+                                                Width="80"/>
+
+                            <DataGridTextColumn Header="Тренер"
+                                                Binding="{Binding Trainer.FullName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Специализация"
+                                                Binding="{Binding Trainer.TrainingType}"
+                                                Width="130"/>
+
+                            <DataGridTextColumn Header="Стаж"
+                                                Binding="{Binding Trainer.WorkExperience}"
+                                                Width="100"/>
+
+                            <DataGridTextColumn Header="Спортсменов"
+                                                Binding="{Binding AthleteCount}"
+                                                Width="120"/>
+
+                            <DataGridTextColumn Header="Рейтинг"
+                                                Binding="{Binding Trainer.Rating,
+                                                                  StringFormat=F2}"
+                                                Width="100"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </DockPanel>
+
+            </TabItem>
+
+            <!-- Подбор тренеров -->
+
+            <TabItem Header="Подбор тренеров">
+
+                <DockPanel Margin="10">
+
+                    <StackPanel DockPanel.Dock="Top"
+                                Orientation="Horizontal">
+
+                        <Button Content="Подобрать тренеров"
+                                Command="{Binding FilterTrainersCommand}"/>
+
+                        <Button Content="Записаться к выбранному"
+                                Command="{Binding SignUpFromFilterCommand}"
+                                Background="#15803D"/>
+
+                    </StackPanel>
+
+                    <DataGrid ItemsSource="{Binding FilteredTrainers}"
+                              SelectedItem="{Binding SelectedMatch,
+                                                     Mode=TwoWay}">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Trainer.Id}"
+                                                Width="55"/>
+
+                            <DataGridTextColumn Header="ФИО тренера"
+                                                Binding="{Binding Trainer.FullName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Совместимость (%)"
+                                                Binding="{Binding MatchPercentage}"
+                                                Width="160"/>
+
+                            <DataGridTextColumn Header="Тип тренировки"
+                                                Binding="{Binding Trainer.TrainingType}"
+                                                Width="140"/>
+
+                            <DataGridTextColumn Header="Спортсменов"
+                                                Binding="{Binding AthleteCount}"
+                                                Width="120"/>
+
+                            <DataGridTextColumn Header="Рейтинг"
+                                                Binding="{Binding Trainer.Rating,
+                                                                  StringFormat=F2}"
+                                                Width="100"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </DockPanel>
+
+            </TabItem>
+
+            <!-- Персональные тренировки -->
+
+            <TabItem Header="Персональная программа">
+
+                <DockPanel Margin="10">
+
+                    <Button DockPanel.Dock="Top"
+                            Content="Сформировать персональную программу"
+                            Command="{Binding PersonalTrainingCommand}"
+                            HorizontalAlignment="Left"/>
+
+                    <TextBox Text="{Binding PersonalTraining,
+                                            Mode=OneWay}"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"
+                             VerticalScrollBarVisibility="Auto"
+                             FontSize="14"
+                             Background="White"
+                             Padding="12"/>
+
+                </DockPanel>
+
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Сообщения ViewModel -->
+
+        <Border Grid.Row="4"
+                Background="White"
+                CornerRadius="6"
+                Padding="10"
+                Margin="0,12,0,0">
+
+            <TextBlock Text="{Binding Message}"
+                       Foreground="#172B4D"
+                       TextWrapping="Wrap"
+                       MinHeight="22"/>
+
+        </Border>
+
     </Grid>
-</Window>
+
+</infra:View>

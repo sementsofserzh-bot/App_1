@@ -1,12 +1,195 @@
-﻿<Window x:Class="App_WPF.Employee.AthleteEditView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:App_WPF.Employee"
-        mc:Ignorable="d"
-        Title="AthleteEditView" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
-</Window>
+﻿<infra:View x:Class="App_WPF.Employee.AthleteEditView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:infra="clr-namespace:App_WPF.Infrastructure"
+            Title="{Binding DialogTitle}"
+            Width="500"
+            SizeToContent="Height"
+            MaxHeight="850"
+            ResizeMode="NoResize"
+            WindowStartupLocation="CenterOwner"
+            Background="#F4F6F9">
+
+    <infra:View.Resources>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2563EB"/>
+        </Style>
+
+    </infra:View.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Border Margin="18"
+                Padding="22"
+                Background="White"
+                CornerRadius="12">
+
+            <StackPanel>
+
+                <TextBlock Text="{Binding DialogTitle}"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#172B4D"
+                           Margin="0,0,0,18"/>
+
+                <TextBlock Text="ФИО спортсмена"/>
+
+                <TextBox Text="{Binding Data.FullName,
+                                       UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Пол"/>
+
+                <ComboBox SelectedIndex="{Binding Data.Gender,
+                                                  Mode=TwoWay}">
+
+                    <ComboBoxItem Content="Мужской"/>
+                    <ComboBoxItem Content="Женский"/>
+
+                </ComboBox>
+
+                <TextBlock Text="Тип тренировки"/>
+
+                <ComboBox SelectedIndex="{Binding Data.TrainingType,
+                                                  Mode=TwoWay}">
+
+                    <ComboBoxItem Content="Женская силовая"/>
+                    <ComboBoxItem Content="Мужская силовая"/>
+                    <ComboBoxItem Content="Женская выносливость"/>
+                    <ComboBoxItem Content="Мужская выносливость"/>
+                    <ComboBoxItem Content="Женская гибкость"/>
+                    <ComboBoxItem Content="Мужская гибкость"/>
+
+                </ComboBox>
+
+                <TextBlock Text="Возраст"/>
+
+                <TextBox x:Name="AgeBox"
+                         Text="{Binding Data.Age,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        ValidatesOnExceptions=True}"/>
+
+                <TextBlock Text="Рост (см)"/>
+
+                <TextBox x:Name="HeightBox"
+                         Text="{Binding Data.Height,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        ValidatesOnExceptions=True}"/>
+
+                <TextBlock Text="Вес (кг)"/>
+
+                <TextBox x:Name="WeightBox"
+                         Text="{Binding Data.Weight,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        ValidatesOnExceptions=True}"/>
+
+                <TextBlock Text="ID тренера"/>
+
+                <TextBox x:Name="TrainerIdBox"
+                         IsEnabled="{Binding IsEdit}"
+                         Text="{Binding Data.TrainerId,
+                                        Mode=TwoWay,
+                                        UpdateSourceTrigger=PropertyChanged,
+                                        ValidatesOnExceptions=True}"/>
+
+                <TextBlock
+                    Text="При добавлении используйте прикрепление в основном окне. При редактировании пустой ID сохраняет текущую связь."
+                    Foreground="#64748B"
+                    TextWrapping="Wrap"
+                    FontSize="11"/>
+
+                <TextBlock Text="{Binding Message}"
+                           Foreground="#DC2626"
+                           TextWrapping="Wrap"
+                           MinHeight="30"
+                           Margin="0,5"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+
+                    <Button Content="Сохранить"
+                            Command="{Binding SaveCommand}"
+                            Background="#15803D">
+
+                        <Button.Style>
+
+                            <Style TargetType="Button"
+                                   BasedOn="{StaticResource {x:Type Button}}">
+
+                                <Style.Triggers>
+
+                                    <DataTrigger Binding="{Binding ElementName=AgeBox,
+                                                                   Path=(Validation.HasError)}"
+                                                 Value="True">
+
+                                        <Setter Property="IsEnabled"
+                                                Value="False"/>
+
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding ElementName=HeightBox,
+                                                                   Path=(Validation.HasError)}"
+                                                 Value="True">
+
+                                        <Setter Property="IsEnabled"
+                                                Value="False"/>
+
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding ElementName=WeightBox,
+                                                                   Path=(Validation.HasError)}"
+                                                 Value="True">
+
+                                        <Setter Property="IsEnabled"
+                                                Value="False"/>
+
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding ElementName=TrainerIdBox,
+                                                                   Path=(Validation.HasError)}"
+                                                 Value="True">
+
+                                        <Setter Property="IsEnabled"
+                                                Value="False"/>
+
+                                    </DataTrigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+
+                        </Button.Style>
+
+                    </Button>
+
+                    <Button Content="Отмена"
+                            Command="{Binding CancelCommand}"
+                            Background="#475569"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </ScrollViewer>
+
+</infra:View>

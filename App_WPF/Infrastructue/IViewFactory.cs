@@ -10,13 +10,12 @@ namespace App_WPF.Infrastructure
     public interface IViewFactory
     {
         /// <summary>
-        /// Проверяет, может ли фабрика создать представление
-        /// для указанной модели представления.
+        /// Проверяет соответствие ViewModel данной фабрике.
         /// </summary>
         bool CanCreate(ViewModel viewModel);
 
         /// <summary>
-        /// Создаёт представление для указанной модели представления.
+        /// Создаёт представление для ViewModel.
         /// </summary>
         View Create(ViewModel viewModel);
     }

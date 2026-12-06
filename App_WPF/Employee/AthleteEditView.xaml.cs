@@ -1,22 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿
+using App_WPF.Infrastructure;
 
 namespace App_WPF.Employee
 {
     /// <summary>
-    /// Логика взаимодействия для AthleteEditView.xaml
+    /// Представление добавления и редактирования спортсмена.
     /// </summary>
-    public partial class AthleteEditView : Window
+    public partial class AthleteEditView : View
     {
+        /// <summary>
+        /// Инициализирует компоненты представления.
+        /// </summary>
         public AthleteEditView()
         {
             InitializeComponent();

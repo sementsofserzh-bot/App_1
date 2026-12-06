@@ -9,6 +9,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\App_Logics\App_Model.csproj" />
 		<ProjectReference Include="..\Essence\Essence.csproj" />
 		<ProjectReference Include="..\Shared\Shared.csproj" />
